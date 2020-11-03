@@ -1,7 +1,7 @@
 Summary: X Display Manager Control Protocol library
 Name: libXdmcp
-Version: 1.1.2
-Release: 11%{?dist}
+Version: 1.1.3
+Release: 1%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -12,10 +12,6 @@ BuildRequires: xorg-x11-util-macros
 BuildRequires: autoconf automake libtool
 BuildRequires: xorg-x11-proto-devel
 BuildRequires: xmlto
-
-Patch0: 0001-Use-getentropy-if-arc4random_buf-is-not-available.patch
-Patch1: 0002-Fix-compilation-error-when-arc4random_buf-is-not-ava.patch
-Patch2: 0003-Add-getentropy-emulation-through-syscall.patch
 
 %description
 X Display Manager Control Protocol library.
@@ -29,10 +25,7 @@ Requires: %{name} = %{version}-%{release}
 libXdmcp development package.
 
 %prep
-%setup -q
-%patch0 -p1 -b .cve-2017-2625
-%patch1 -p1 -b .cve-2017-2625
-%patch2 -p1 -b .cve-2017-2625
+%autosetup
 
 %build
 autoreconf -v --install --force
@@ -59,12 +52,15 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}
 %{_libdir}/libXdmcp.so.6.0.0
 
 %files devel
-%doc README
+%doc README.md
 %{_includedir}/X11/Xdmcp.h
 %{_libdir}/libXdmcp.so
 %{_libdir}/pkgconfig/xdmcp.pc
 
 %changelog
+* Wed Jun 03 2020 Benjamin Tissoires <benjamin.tissoires@redhat.com> - 1.1.3-1
+- libXdmcp 1.1.3
+
 * Thu Jul 05 2018 Adam Jackson <ajax@redhat.com> - 1.1.2-11
 - Drop useless %%defattr
 
